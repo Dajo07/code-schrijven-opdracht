@@ -26,6 +26,14 @@ class Kat {
     getLeeftijd() {
         return this.#leeftijd;
     }
+
+    setGewicht(gewicht) {
+        this.#gewicht = gewicht;
+    }
+
+    setLeeftijd(leeftijd) {
+        this.#leeftijd = leeftijd;
+    }
 }
 
 const katten = [
@@ -36,18 +44,20 @@ const katten = [
     new Kat("Felix", "Tuxedo", 100, 8)
 ];
 
-
-for (let i = 0; i < katten.length; i++) {
-    katten[i].gewicht = katten[i].getGewicht() * 1.1;
-    katten[i].leeftijd = katten[i].getLeeftijd() + 1;
+function maakOverzicht() {
+    return katten.map((kat) => ({
+        naam: kat.getNaam(),
+        kleur: kat.getKleur(),
+        gewicht: kat.getGewicht().toFixed(1).replace(".", ","),
+        leeftijd: kat.getLeeftijd()
+    }));
 }
 
-const overzicht = katten.map((kat) => ({
-    naam: kat.getNaam(),
-    kleur: kat.getKleur(),
-    gewicht: kat.getGewicht(),
-    leeftijd: kat.getLeeftijd()
-}));
+console.table(maakOverzicht());
 
+for (let i = 0; i < katten.length; i++) {
+    katten[i].setGewicht(katten[i].getGewicht() * 1.1);
+    katten[i].setLeeftijd(katten[i].getLeeftijd() + 1);
+}
 
-console.table(overzicht);
+console.table(maakOverzicht());
